@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>document.documentElement.classList.remove('no-js');</script>
+<script>(function(h){h.classList.remove('no-js');try{if(!/[?&]shot=1/.test(location.search)&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.getItem('asd-loaded')){h.classList.add('is-loading');sessionStorage.setItem('asd-loaded','1');}}catch(e){}})(document.documentElement);</script>
 <title>ホワイトニング（自由診療）｜あさひ野デンタルクリニック</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#F6F4EE">
@@ -80,6 +80,22 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 <link rel="apple-touch-icon" href="../../wp-content/themes/asahino/assets/img/favicon.png">
 </head>
 <body class="wp-singular asd_service-template-default single single-asd_service postid-45 wp-embed-responsive wp-theme-asahino is-sub">
+<div class="loader" id="loader" aria-hidden="true">
+	<div class="loader__inner">
+		<svg class="loader__mark" viewBox="0 0 120 120">
+			<defs><clipPath id="loaderSky"><rect x="0" y="0" width="120" height="75"/></clipPath></defs>
+			<circle class="loader__circle" cx="60" cy="60" r="57"/>
+			<g clip-path="url(#loaderSky)"><path class="loader__sun" d="M36 75a24 24 0 0 1 48 0z"/></g>
+			<path class="loader__ray loader__ray--1" d="M60 27v9"/>
+			<path class="loader__ray loader__ray--2" d="M30 42l6 6"/>
+			<path class="loader__ray loader__ray--3" d="M90 42l-6 6"/>
+			<path class="loader__horizon" d="M24 75h72"/>
+		</svg>
+		<p class="loader__name">あさひ野デンタルクリニック</p>
+		<p class="loader__concept">納得してから、はじめる歯科。</p>
+		<span class="loader__bar"><span></span></span>
+	</div>
+</div>
 <a class="skip-link" href="#main">本文へ移動</a>
 
 <header class="site-header" id="site-header">

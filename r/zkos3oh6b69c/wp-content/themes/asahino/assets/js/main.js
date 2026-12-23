@@ -8,7 +8,24 @@
 
 	// 読み込みが終わったら FV の文字を出す
 	function ready() { body.classList.add('is-ready'); }
-	if (shot || reduce) ready(); else requestAnimationFrame(function () { setTimeout(ready, 80); });
+	// ローディング（その回の訪問で最初の1ページだけ。印は header.php の head で付ける）
+	var loader = doc.getElementById('loader');
+	if (html.classList.contains('is-loading') && loader && !shot && !reduce) {
+		var start = Date.now(), done = false;
+		var finish = function () {
+			if (done) return; done = true;
+			setTimeout(function () {
+				html.classList.add('is-loaded');
+				setTimeout(ready, 250);
+				setTimeout(function () { html.classList.remove('is-loading', 'is-loaded'); loader.remove(); }, 1000);
+			}, Math.max(0, 1900 - (Date.now() - start)));
+		};
+		if (doc.readyState === 'complete') finish(); else window.addEventListener('load', finish);
+		setTimeout(finish, 4000); // 画像が遅くても4秒で開ける
+	} else {
+		if (loader) loader.remove();
+		if (shot || reduce) ready(); else requestAnimationFrame(function () { setTimeout(ready, 80); });
+	}
 
 	// スクロールで出す
 	var targets = doc.querySelectorAll('.reveal, .reveal-stagger, .js-split, .js-mask, .flow__line');
