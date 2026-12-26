@@ -503,6 +503,8 @@ body.is-drawer-open { overflow: hidden; }
 .sp-bar__tel { border: 1.5px solid var(--ink); color: var(--ink); }
 .sp-bar__reserve { background: var(--coral); color: #fff; }
 .sp-bar .icon svg { width: 18px; height: 18px; }
+.sp-bar a { min-width: 0; padding: 0 10px; text-align: center; line-height: 1.35; }
+@media (max-width: 420px) { .sp-bar a { font-size: 13.5px; gap: 6px; } .site-header--lp .site-header__actions .btn--reserve { display: none; } }
 @media (max-width: 760px) { .sp-bar { display: grid; } }
 .sp-bar--lp { grid-template-columns: 1fr 2fr; }
 @media (min-width: 761px) { .sp-bar--lp { display: grid; left: auto; right: 24px; bottom: 24px; grid-template-columns: auto; background: transparent; box-shadow: none; padding: 0; } .sp-bar--lp .sp-bar__tel { display: none; } .sp-bar--lp .sp-bar__reserve { padding: 0 26px; box-shadow: 0 10px 24px rgba(194,80,47,.3); } }

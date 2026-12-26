@@ -133,5 +133,11 @@
 			backend: { type: 'local', storeKey: 'asahino-demo-' + kind }
 		};
 		window.ReserveKit.mount(box, cfg);
+		// 幅の狭いスマホ（360px 前後）で日付の表がはみ出さないよう、部品の中の余白だけを詰める
+		if (box.shadowRoot) {
+			var fit = document.createElement('style');
+			fit.textContent = '@media (max-width: 420px){.rk{padding:12px}.rk-cal{padding:6px}.rk-grid{gap:2px}.rk-day{min-height:36px}}';
+			box.shadowRoot.appendChild(fit);
+		}
 	}
 })();
